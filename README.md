@@ -1,0 +1,38 @@
+# Balsathi — 30% Worker Workflow Prototype
+
+A warm, responsive React prototype for Anganwadi workers to record child-development observations and receive transparent early-screening guidance.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Open the URL shown by Vite. The demo login is pre-filled; submit it to enter the worker workspace.
+
+## Demo flow
+
+Open **Children → Riya Sharma → Add observation**, choose **Voice**, tap record (a reliable demo transcription is inserted), then analyse and save. The analysis appears with its rationale and recommendation; saving returns to Riya’s updated profile.
+
+## Included
+
+- Protected worker routes and a demo session in `localStorage`
+- Dashboard, child search/status filter, child profiles, milestone and risk history
+- Text, simulated speech-to-text, and basic image-file selection observation methods
+- Observation persistence in `localStorage`, suitable as an offline-first foundation
+- Explainable, configurable keyword rules in `assess()` in `src/main.jsx`
+
+## Rule engine
+
+The prototype checks the selected domain and observation keywords. Developmental-concern indicators produce **Needs Attention**; everyday positive skill indicators produce **On Track**; otherwise it returns **Monitor** and asks for a more detailed follow-up. It is deliberately a screening aid—not a diagnostic or ML model.
+
+## Future backend schema
+
+Move demo storage to PostgreSQL/Supabase with: `users`, `children`, `development_domains`, `milestones`, `observations`, `risk_assessments`, and `recommendations`. Link observations to children and assessments/recommendations to observations. Environment variables for that phase would include `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+
+## Remaining
+
+Production authentication, actual speech APIs, Supabase storage/sync, richer milestone configuration, parent/NGO/admin portals, and clinical validation remain out of scope for this milestone.
+
+# 30_balsathi
